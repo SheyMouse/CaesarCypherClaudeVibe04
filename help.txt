@@ -1,0 +1,32 @@
+A Caesar Cipher is one of the oldest encryption techniques. It works by shifting every character in a message by a fixed number of places. This version encrypts letters AND symbols — spaces, punctuation, digits, and special characters are all shifted. Anyone who knows the Caesar Shift can reverse the process and read the original message.
+
+[SECTION] 🔒  Encrypting a Message
+1.  Type your message in the PLAIN TEXT box on the left.
+2.  Set a Caesar Shift using the up/down arrows, or click 🎲 Random to generate one.
+3.  Click ENCRYPT → — your scrambled message appears on the right.
+4.  Click Export to save the encrypted message to a text file, or Copy to copy it to your clipboard.
+5.  Share the cypher text and the Caesar Shift with your recipient.
+
+[SECTION] 🔓  Decrypting a Message
+1.  Click CLEAR to reset both fields.
+2.  Import or paste the cypher text into the CYPHER TEXT box.
+3.  If the message was exported by this app, the Caesar Shift will be detected and set automatically.
+4.  Otherwise, set the Caesar Shift to the same number used when encrypting.
+5.  Click ← DECRYPT — the original message appears on the left.
+
+[SECTION] 📂  Importing & Exporting
+Export saves your encrypted message as a timestamped text file. The file contains a hidden constant that allows the app to detect the Caesar Shift automatically on import — no numbers are stored openly in the file.
+Import loads a text file into either the Plain Text or Cypher Text panel. If the file was exported by this app, the Caesar Shift will be detected and applied automatically.
+Both Import and Paste will detect the Caesar Shift if present.
+
+[SECTION] 🔑  About the Caesar Shift
+The Caesar Shift is a number between -94 and 94 (excluding zero).
+Letters shift within their own alphabet (a–z or A–Z).
+[EXAMPLE] Example with Caesar Shift 3:   A → D     B → E     Z → C
+Symbols, digits, and spaces shift within the printable ASCII pool.
+[EXAMPLE] Example with Caesar Shift 3:   ! → $     ? → B     space → #
+Both sender and recipient must use the same Caesar Shift.
+Use 🎲 Random to generate an unpredictable Caesar Shift — but make sure you share it with your recipient before sending.
+
+[SECTION] ✕  Clearing & Starting Over
+Click CLEAR to wipe both text fields and reset the Caesar Shift to 0.
