@@ -6,7 +6,7 @@ Caesar Cipher — Version 4.0
 """
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-from datetime import date, datetime
+from datetime import datetime
 import random
 
 try:
@@ -155,7 +155,7 @@ class MainWindow:
         while shift == 0:
             shift = random.randint(SHIFT_MIN, SHIFT_MAX)
         self.shift_var.set(str(shift))
-        show_toast(self.root, f"🎲  Random shift: {shift}")
+        show_toast(self.root, f"🎲  Caesar Shift: {shift}")
 
     # ══════════════════════════════════════════════════════════════════════════
     #  BODY
@@ -274,7 +274,7 @@ class MainWindow:
     # ══════════════════════════════════════════════════════════════════════════
     def _build_footer(self):
         tk.Label(self.root,
-                 text="Letters, symbols, digits & spaces are all shifted by the key.",
+                 text="Letters, symbols, digits & spaces are all shifted by the Caesar Shift.",
                  bg=BG, fg=TEXT_LT, font=("Segoe UI", 10)).pack(pady=(2, 8))
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -371,7 +371,7 @@ class MainWindow:
         self._update_plain_counter(len(result))
 
     # ══════════════════════════════════════════════════════════════════════════
-    #  SHIFT DETECTION HELPERS  (shibboleth codebook method)
+    #  SHIFT DETECTION HELPERS
     # ══════════════════════════════════════════════════════════════════════════
     CODEBOOK_WORD = "Z3R0C00L!1"
 
@@ -380,8 +380,7 @@ class MainWindow:
         Encrypt the codebook word with the Caesar shift and prepend it to the
         message on its own line. The file contains no visible key information.
         """
-        from cipher import caesar_cipher as _cc
-        token = _cc(self.CODEBOOK_WORD, shift, encrypt=True)
+        token = caesar_cipher(self.CODEBOOK_WORD, shift, encrypt=True)
         return f"{token}\n{message}"
 
     def _extract_shift(self, text):
@@ -390,7 +389,6 @@ class MainWindow:
         possible shift and checking for the codebook word.
         Returns (shift_int, remaining_text) or (None, original_text).
         """
-        from cipher import caesar_cipher as _cc
         first_line, sep, rest = text.partition("\n")
         if not sep:
             # Single-line text — no embedded token possible
@@ -401,7 +399,7 @@ class MainWindow:
         for shift in range(SHIFT_MIN, SHIFT_MAX + 1):
             if shift == 0:
                 continue
-            if _cc(candidate, shift, encrypt=False) == self.CODEBOOK_WORD:
+            if caesar_cipher(candidate, shift, encrypt=False) == self.CODEBOOK_WORD:
                 return shift, rest
         return None, text
 
